@@ -1,0 +1,8 @@
+# Used by ./transfer.sh: no web server, no banner, quiet logs.
+spring:
+  main:
+    web-application-type: none
+    banner-mode: off
+logging:
+  level:
+    root: WARN

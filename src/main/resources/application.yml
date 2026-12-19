@@ -1,0 +1,20 @@
+spring:
+  application:
+    name: file-transfer
+  # Reads DB_URL / DB_USER / DB_PASSWORD from the .env file in the project root, if there is one.
+  config:
+    import: optional:file:.env[.properties]
+  datasource:
+    url: jdbc:postgresql://localhost:5433/filetransfer
+    username: filetransfer
+    password: change-me-locally
+
+transfer:
+  local-root: ./data
+  max-file-size: 5MB
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

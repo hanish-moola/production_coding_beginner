@@ -1,0 +1,21 @@
+# Local Postgres for development. Start: docker compose up -d   Stop: docker compose down
+# Credentials come from .env (copy .env.example to .env first).
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: filetransfer
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "5433:5432"   # 5433 on your machine, so it never clashes with a Postgres you already run
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d filetransfer"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  pgdata:
