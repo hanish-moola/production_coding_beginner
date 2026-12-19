@@ -12,14 +12,14 @@ git switch main
 git pull
 
 # 2. Create a branch for ONE issue
-git switch -c bugfix/7-hardcoded-credentials-alex
+git switch -c bugfix/8-hardcoded-credentials-alex
 
 # 3. Code, test, repeat
 ./mvnw verify
 
 # 4. Commit in small steps
 git add -p                       # review each change before staging it
-git commit -m "fix: read database password from environment (#7)"
+git commit -m "fix: read database password from environment (#8)"
 
 # 5. Push and open a PR
 git push -u origin HEAD
@@ -30,14 +30,16 @@ gh pr create --fill              # or use the link git prints / VS Code's GitHub
 
 ## Branch names
 
+Use the GitHub **issue number** (the `#8` in the URL), not the `BUG-n` label. For example, BUG-7 is issue #8.
+
 ```
 <type>/<issue-number>-<short-description>-<your-name>
 ```
 
 | Type | Use for | Example |
 |---|---|---|
-| `bugfix/` | Fixing something broken | `bugfix/1-path-traversal-sam` |
-| `feature/` | Something new | `feature/10-delete-endpoint-priya` |
+| `bugfix/` | Fixing something broken | `bugfix/2-path-traversal-sam` |
+| `feature/` | Something new | `feature/11-delete-endpoint-priya` |
 | `chore/` | Build, dependencies, tooling | `chore/upgrade-spring-boot-sam` |
 | `docs/` | Documentation only | `docs/clarify-windows-setup-priya` |
 | `test/` | Only adding/improving tests | `test/more-postgres-cases-sam` |
@@ -52,10 +54,10 @@ We use [Conventional Commits](https://www.conventionalcommits.org):
 <type>: <what changed, imperative mood, lowercase> (#<issue>)
 ```
 ```
-fix: reject paths outside the storage root (#1)
-test: cover exactly-at-limit file size (#3)
-feat: add DELETE /api/files endpoint (#10)
-refactor: move size check into TransferService (#3)
+fix: reject paths outside the storage root (#2)
+test: cover exactly-at-limit file size (#4)
+feat: add DELETE /api/files endpoint (#11)
+refactor: move size check into TransferService (#4)
 docs: explain Testcontainers in ARCHITECTURE.md
 ```
 
@@ -63,8 +65,8 @@ Write "add", not "added" or "adds". Imagine "this commit will…" in front of it
 
 ## Pull requests
 
-- Title: like a commit message, e.g. `fix: reject paths outside the storage root (#1)`.
-- Fill in the template. `Closes #1` links the PR to the issue.
+- Title: like a commit message, e.g. `fix: reject paths outside the storage root (#2)`.
+- Fill in the template. `Closes #2` links the PR to the issue.
 - **CI must be green.** If it's red, click **Details**, read the failure, fix, and push.
 - Keep it focused: one issue per PR. If you spot something else, open a new issue.
 - Reviewers comment on lines. Reply to each comment, push a fix, then click **Resolve conversation**.
@@ -86,14 +88,14 @@ Only force-push **your own** branches. Never anyone else's, and never `main`.
 
 ## Your first PR: a walkthrough (BUG-7)
 
-1. Open the issue **"BUG-7: Database password is hard-coded"** and assign it to yourself.
-2. `git switch main && git pull && git switch -c bugfix/7-hardcoded-credentials-<you>`
+1. Open issue **#8, "BUG-7: Database password is hard-coded"**, and assign it to yourself.
+2. `git switch main && git pull && git switch -c bugfix/8-hardcoded-credentials-<you>`
 3. Open `src/test/java/com/example/filetransfer/ConfigHygieneTest.java`. Delete the `@Disabled(...)` line.
 4. Run the test with the ▶ next to it in VS Code (or `./mvnw test -Dtest=ConfigHygieneTest`). It **fails**. Good: now you've proven the bug exists.
 5. Fix `src/main/resources/application.yml` as the issue describes.
 6. Run the test again: **green**. Then the full `./mvnw verify`.
 7. Check it end to end: change the password in `.env`, `docker compose down -v && docker compose up -d`, `./transfer.sh --from=local:inbox/hello.txt --to=db:hello.txt`.
-8. `git status` (make sure `.env` is **not** listed!), then `git add -p`, `git commit -m "fix: read database credentials from environment (#7)"`.
+8. `git status` (make sure `.env` is **not** listed!), then `git add -p`, `git commit -m "fix: read database credentials from environment (#8)"`.
 9. `git push -u origin HEAD` and `gh pr create --fill`. Fill in the template.
 10. Watch CI go green, then wait for review.
 
