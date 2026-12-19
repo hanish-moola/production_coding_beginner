@@ -22,3 +22,24 @@
 # virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
 hs_err_pid*
 replay_pid*
+
+# Build output
+target/
+
+# Local secrets: never commit these
+.env
+
+# Files moved around while developing (keep the sample)
+/data/*
+!/data/inbox/
+/data/inbox/*
+!/data/inbox/hello.txt
+
+# Editors / OS
+.idea/
+*.iml
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/launch.json

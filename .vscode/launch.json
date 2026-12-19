@@ -1,0 +1,20 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "Run API (http://localhost:8080)",
+      "request": "launch",
+      "mainClass": "com.example.filetransfer.FileTransferApplication",
+      "projectName": "file-transfer"
+    },
+    {
+      "type": "java",
+      "name": "Run CLI: local:inbox/hello.txt -> db:hello.txt",
+      "request": "launch",
+      "mainClass": "com.example.filetransfer.FileTransferApplication",
+      "projectName": "file-transfer",
+      "args": "--spring.profiles.active=cli --from=local:inbox/hello.txt --to=db:hello.txt --overwrite"
+    }
+  ]
+}

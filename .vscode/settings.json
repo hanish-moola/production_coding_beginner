@@ -1,0 +1,14 @@
+{
+  "java.configuration.updateBuildConfiguration": "automatic",
+  "java.compile.nullAnalysis.mode": "disabled",
+  // Formatting is done by Maven (spotless) on every build so everyone's code looks identical.
+  // VS Code's own Java formatter would disagree with it, so it's off for Java files.
+  "[java]": {
+    "editor.formatOnSave": false
+  },
+  "files.exclude": {
+    "target": true
+  },
+  "files.trimTrailingWhitespace": true,
+  "files.insertFinalNewline": true
+}
