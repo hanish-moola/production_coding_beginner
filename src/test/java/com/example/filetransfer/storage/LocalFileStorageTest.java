@@ -47,7 +47,6 @@ class LocalFileStorageTest {
         assertThat(root.resolve("deep/nested/a.txt")).hasContent("hi");
     }
 
-    @Disabled("BUG-2: remove this line when you fix it")
     @Test
     void readingAMissingFileFails() {
         assertThatThrownBy(() -> storage.read("nope.txt")).isInstanceOf(NoSuchFileException.class);
@@ -65,7 +64,6 @@ class LocalFileStorageTest {
         assertThat(tempDir.resolve("escaped.txt")).doesNotExist();
     }
 
-    @Disabled("BUG-2: remove this line when you fix it")
     @Test
     void readDoesNotLeakFileHandles() throws Exception {
         assumeTrue(

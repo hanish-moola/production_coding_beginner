@@ -3,7 +3,6 @@ package com.example.filetransfer.storage;
 import com.example.filetransfer.config.TransferProperties;
 import com.example.filetransfer.service.TransferException;
 import com.example.filetransfer.service.TransferException.Reason;
-import java.io.FileInputStream;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -28,7 +27,7 @@ public class LocalFileStorage implements StorageBackend {
 
     @Override
     public byte[] read(String path) throws IOException {
-        byte[] content = new FileInputStream(resolve(path).toFile()).readAllBytes();
+        byte[] content = Files.readAllBytes(resolve(path));
         if (content.length >= maxFileSizeBytes) {
             throw new TransferException(
                     Reason.TOO_LARGE,
